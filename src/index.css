@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f8f6f0;
+  --color-foreground: #1a1a1a;
+  --color-muted: #e8e4dc;
+  --color-muted-foreground: #6b6b6b;
+  --color-border: #d8d4cc;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+}
+
+/* =============================================
+   BACKGROUND IMAGE WITH DAY/NIGHT OVERLAY
+   ============================================= */
+
+html {
+  background-color: #f8f6f0;
+  min-height: 100%;
+}
+
+html.dark {
+  background-color: #0a0a0c;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  color: var(--color-foreground);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Fixed background image layer */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('../iconos/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: opacity 0.4s ease;
+}
+
+/* Night mode overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.75);
+  transition: background 0.4s ease;
+}
+
+/* Foreground text for light mode */
+body {
+  color: #1a1a1a;
+}
+
+html.dark body {
+  color: #fafafa;
+}
+
+html:not(.dark) .text-white {
+  color: #111 !important;
+}
+
+/* =============================================
+   BASE RESETS
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =============================================
+   GLASSMORPHISM UTILITIES
+   ============================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+html.dark .glass {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.table-responsive th,
+.table-responsive td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  white-space: normal;
+}
+
+.table-responsive tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .table-responsive table {
+    min-width: unset;
+  }
+}
